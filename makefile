@@ -52,4 +52,10 @@ test:
 	$(MAKE) test -C rust
 	Rscript -e 'library(testthat); library(jusquci); test_dir("r/tests/testthat")'
 
-.PHONY: all clean bindings test r r-test rust
+fuzz:
+	$(MAKE) -C tests fuzz
+
+fuzz-run:
+	$(MAKE) -C tests fuzz-run
+
+.PHONY: all clean bindings test r r-test rust fuzz fuzz-run

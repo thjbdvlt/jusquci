@@ -13,8 +13,12 @@ jusquci
 tests/test_tokenizer
 tests/run_cases
 tests/cases.tsv
-tests/test.sh
-venv
+tests/fuzz_tokenizer
+tests/corpus/
+tests/crash-*
+tests/timeout-*
+tests/oom-*
+tests/test.shvenv
 __pycache__
 .license_header*
 target
