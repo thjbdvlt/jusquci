@@ -118,7 +118,7 @@ const affix abbrev[] = {
 
 /* compare a string with a suffix */
 jchar*
-match_recaff(jchar* str, const recaffix* affix, int max, jchar sep)
+match_recaff(jchar* str, const recaffix* af, int max, jchar sep)
 {
 
   int i;
@@ -128,15 +128,15 @@ match_recaff(jchar* str, const recaffix* affix, int max, jchar sep)
 
   /* if there is not enough space for the suffix, it does not match
    */
-  if (max < affix->len)
+  if (max < af->len)
     return NULL;
 
-  i = affix->len;
+  i = af->len;
 
   /* ensure all the characters from the suffixes are in the string
    */
-  for (i = 0; i < affix->len; i++) {
-    if (towlower(str[i]) != affix->str[i])
+  for (i = 0; i < af->len; i++) {
+    if (towlower(str[i]) != af->str[i])
       return NULL;
   }
 
@@ -169,10 +169,10 @@ match_recaff(jchar* str, const recaffix* affix, int max, jchar sep)
     endptr = NULL;
 
   /* try to match every optional suffix. */
-  for (int iopt = 0; iopt < affix->n_opts; iopt++) {
+  for (int iopt = 0; iopt < af->n_opts; iopt++) {
 
     /* recursive call, like in "auteur-rice-x-s". */
-    x = match_recaff(&str[i], affix->opts[iopt], (max - i), sep);
+    x = match_recaff(&str[i], af->opts[iopt], (max - i), sep);
     if (x)
       return x;
   }
@@ -181,7 +181,7 @@ match_recaff(jchar* str, const recaffix* affix, int max, jchar sep)
 }
 
 jchar*
-match_aff(jchar* str, const recaffix* affix, int max)
+match_aff(jchar* str, const recaffix* af, int max)
 {
 
   int i;
@@ -190,15 +190,15 @@ match_aff(jchar* str, const recaffix* affix, int max)
 
   /* if there is not enough space for the suffix, it does not match
    */
-  if (max < affix->len)
+  if (max < af->len)
     return NULL;
 
-  i = affix->len;
+  i = af->len;
 
   /* ensure all the characters from the suffixes are in the string
    */
-  for (i = 0; i < affix->len; i++) {
-    if (towlower(str[i]) != affix->str[i])
+  for (i = 0; i < af->len; i++) {
+    if (towlower(str[i]) != af->str[i])
       return NULL;
   }
 

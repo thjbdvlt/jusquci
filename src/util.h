@@ -25,10 +25,10 @@ getchtype(jchar c);
 
 // compare two string. (the first string is lowercased.)
 size_t
-cmpi(jchar* s_anycase, const jchar* s_lowercase, size_t len);
+cmpi(const jchar* s_anycase, const jchar* s_lowercase, size_t len);
 
 size_t
-cmpiany(jchar* s,
+cmpiany(const jchar* s,
   const jchar* const* array,
   size_t len,
   size_t arraylen);

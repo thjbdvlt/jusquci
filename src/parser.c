@@ -5,12 +5,10 @@
 #include "parser.h"
 #include "punct.h"
 #include "util.h"
-#include <locale.h>
 #include <stdlib.h>
 #include <wchar.h>
 #include <wctype.h>
-
-#include "stdio.h"
+#include <stdio.h>
 
 /* these functions modify TParser values (especially `pos`) and
  * returns the token type (word, url, digit, ordinal, ...).
@@ -31,8 +29,7 @@ update_byte_index(TParser* pst);
 TParser
 new_parser()
 {
-  setlocale(LC_CTYPE, "");
-  TParser pst;
+  TParser pst = {0};
   return pst;
 }
 
@@ -147,7 +144,6 @@ parse_word(TParser* pst)
       case L'‘':
         pst->pos++;
         return TS_WORD;
-        break;
 
       /* stop parsing word when encounter a non-word character. */
       default:
@@ -377,6 +373,7 @@ get_token(TParser* pst)
       if ((length = is_side_emoticon(pst, 1))) {
         kind = TS_EMOTICON;
         pst->pos += length;
+        goto EndToken;
         /* ===> */
       } else if ((length = is_arrow(pst))) {
         pst->pos += length;
@@ -460,7 +457,7 @@ get_token(TParser* pst)
 
     case L'-':
       chtype = Ch_Punct;
-      kind = Ch_Punct;
+      kind = TS_PUNCT;
       /* -je */
       if (pst->next == TS_WORD) {
         pst->next = TS_START;
@@ -543,10 +540,10 @@ update_byte_index(TParser* pst)
   jchar* ptr = &pst->str[pst->token.index];
 
   for (int i = 0; i < pst->token.length; i++) {
-    wchar_t wc = ptr[i];
+    jchar wc = ptr[i];
     // if wchar_t is ascii, then mb = 1, else compute it.
     // source of iswascii: https://github.com/lattera/freebsd (iswctype.c)
     // (wctomb is very slow, that's why i want to avoid it when possible.)
-    pst->token.byte_length += ((wc & ~0x7F) == 0) ? 1 : wctomb(buf, wc);
+    pst->token.byte_length += (wc <= 0x7F) ? 1 : wctomb(buf, (wchar_t)wc);
   }
 }

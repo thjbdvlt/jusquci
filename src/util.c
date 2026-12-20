@@ -47,7 +47,7 @@ getchtype(jchar c)
 
 /* compare two strings (second one must be lowercase and \0) */
 size_t
-cmpi(jchar* s_anycase, const jchar* s_lowercase, size_t len)
+cmpi(const jchar* s_anycase, const jchar* s_lowercase, size_t len)
 {
   size_t i;
   for (i = 0; i<len; i++) {
@@ -61,7 +61,7 @@ cmpi(jchar* s_anycase, const jchar* s_lowercase, size_t len)
 
 /* compare a string with an array of strings (lowercased and \0) */
 size_t
-cmpiany(jchar* s,
+cmpiany(const jchar* s,
   const jchar* const* array,
   size_t len,
   size_t arraylen)

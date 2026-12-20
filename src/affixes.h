@@ -19,17 +19,17 @@ typedef struct RecAffix
 /* prefixes is simplier, because have no optional parts. */
 typedef struct Affix
 {
-  jchar* str;
+  const jchar* str;
   size_t len;
 } affix;
 
 /* match a recursive affix */
 jchar*
-match_recaff(jchar* str, const recaffix* affix, int max, jchar sep);
+match_recaff(jchar* str, const recaffix* af, int max, jchar sep);
 
 /* match a simple affix */
 jchar*
-match_aff(jchar* str, const recaffix* affix, int max);
+match_aff(jchar* str, const recaffix* af, int max);
 
 /* specific matching */
 int
