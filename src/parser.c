@@ -95,7 +95,7 @@ parse_word(TParser* pst)
 
       case '-':
         /* depuis->là */
-        if (!iswalpha(pst->str[pst->pos + 1])) {
+        if (pst->pos + 1 >= pst->strlen || !iswalpha(pst->str[pst->pos + 1])) {
           return TS_WORD;
         }
         /* penses-tu */
@@ -126,7 +126,7 @@ parse_word(TParser* pst)
       /* very minimal support for "·ère·s": it's not check, just assumed that
        * it is inclusive language if followed by a letter. */
       case L'·':
-        if (pst->strlen - pst->pos && iswalpha(pst->str[pst->pos + 1])) {
+        if (pst->strlen - pst->pos > 1 && iswalpha(pst->str[pst->pos + 1])) {
           pst->pos++;
         } else {
           return TS_WORD;
@@ -185,10 +185,12 @@ parse_url(TParser* pst, jchar c)
     return 0;
 
   if (cmpi((c == L'h') ? U"http" : U"www.", x, 4)) {
-    do {
-      pst->pos++;
+    while (pst->pos < pst->strlen) {
       c = pst->str[pst->pos];
-    } while (pst->pos < pst->strlen && (!iswspace(c) && !iswcntrl(c)));
+      if (iswspace(c) || iswcntrl(c))
+        break;
+      pst->pos++;
+    }
     return 1;
   }
 

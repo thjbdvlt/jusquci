@@ -10,6 +10,9 @@ build
 check.sh
 compile_flags.txt
 jusquci
+tests/test_tokenizer
+tests/run_cases
+tests/cases.tsv
 tests/test.sh
 venv
 __pycache__
@@ -17,3 +20,23 @@ __pycache__
 target
 rust-analyzer
 *.lock
+# R package build artifacts
+r/src/parser.c
+r/src/affixes.c
+r/src/punct.c
+r/src/util.c
+r/src/html.c
+r/src/typifier.c
+r/src/parser.h
+r/src/affixes.h
+r/src/punct.h
+r/src/util.h
+r/src/html.h
+r/src/typifier.h
+r/src/*.o
+r/src/*.so
+r/..Rcheck
+r/Rcheck
+# Un-ignore R source directory (global gitignore has a bare `R` rule)
+!r/R/
+!r/R/**

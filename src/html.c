@@ -11,7 +11,7 @@ is_html_entity(TParser* pst)
   int chtype = Ch_Word;
 
   // &#142;
-  if (pst->str[pos+1] == L'#') {
+  if (pos + 1 < pst->strlen && pst->str[pos+1] == L'#') {
     tlen++;
     chtype = Ch_Digit;
   }

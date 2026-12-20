@@ -43,15 +43,15 @@ tokenize(PyObject* self, PyObject* arg)
   init_parser(&pst, str, (int)len);
 
   /* allocate memory for temporary array of integers */
-  int* spaces = (int*)malloc(sizeof(int*) * (size_t)len);
-  int* idx = (int*)malloc(sizeof(int*) * (size_t)len);
-  int* lens = (int*)malloc(sizeof(int*) * (size_t)len);
-  int* _types = (int*)malloc(sizeof(int*) * (size_t)len + 1);
+  int* spaces = (int*)malloc(sizeof(int) * (size_t)len);
+  int* idx = (int*)malloc(sizeof(int) * (size_t)len);
+  int* lens = (int*)malloc(sizeof(int) * (size_t)len);
+  int* _types = (int*)malloc(sizeof(int) * ((size_t)len + 1));
 
   /* bytes offsets and lengths */
-  int* byte_offsets = (int*)malloc(sizeof(int*) * (size_t)len);
-  int* byte_lengths = (int*)malloc(sizeof(int*) * (size_t)len);
-  int* line_numbers = (int*)malloc(sizeof(int*) * (size_t)len);
+  int* byte_offsets = (int*)malloc(sizeof(int) * (size_t)len);
+  int* byte_lengths = (int*)malloc(sizeof(int) * (size_t)len);
+  int* line_numbers = (int*)malloc(sizeof(int) * (size_t)len);
 
   /* ensure that memory has been allocated */
   if (!spaces || !idx || !lens || !_types || !byte_offsets || !byte_lengths || !line_numbers) {
@@ -123,8 +123,8 @@ MakeLists:
   list_byte_lengths = PyList_New(i);
   list_line_numbers = PyList_New(i);
 
-  int* sents = (int*)malloc(sizeof(int*) * (size_t)i + 1);
-  sents[i + 1] = 0;
+  int* sents = (int*)malloc(sizeof(int) * ((size_t)i + 1));
+  sents[i] = 0;
 
   if (!list_words || !list_types || !list_words || !list_sents) {
     ret = PyErr_NoMemory();
@@ -153,9 +153,6 @@ MakeLists:
     PyList_SET_ITEM(list_byte_lengths, y, byte_length);
     PyList_SET_ITEM(list_line_numbers, y, line_number);
 
-    Py_DECREF(space);
-    Py_DECREF(ttype);
-
     switch (types[y - 1]) {
       case TS_EMOTICON:
       case TS_EMOJI:
@@ -169,18 +166,10 @@ MakeLists:
     }
   }
 
-  PyObject* is_sent_start = PyLong_FromLong(1);
-  PyObject* isnt_sent_start = PyLong_FromLong(-1);
-
   for (y = 0; y < i; y++) {
-    if (sents[y] && !sents[y + 1])
-      PyList_SET_ITEM(list_sents, y, is_sent_start);
-    else
-      PyList_SET_ITEM(list_sents, y, isnt_sent_start);
+    PyList_SET_ITEM(list_sents, y,
+      PyLong_FromLong((sents[y] && !sents[y + 1]) ? 1 : -1));
   }
-
-  Py_DECREF(is_sent_start);
-  Py_DECREF(isnt_sent_start);
 
   /* build the final tuple */
   ret = PyTuple_Pack(7,

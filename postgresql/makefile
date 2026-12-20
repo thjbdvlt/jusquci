@@ -6,7 +6,8 @@ OBJS = jusquci.o \
 			 ../src/affixes.o \
 			 ../src/punct.o \
 			 ../src/util.o \
-			 ../src/html.o
+			 ../src/html.o \
+			 ../src/typifier.o
 DATA = jusquci--1.0.sql
 
 PG_CFLAGS = -DJUSQUCI_POSTGRESQL

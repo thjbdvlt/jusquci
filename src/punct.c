@@ -66,9 +66,9 @@ is_intrapar_start(TParser* pst, jchar opening)
     c = pst->str[i];
 
     /* it's an intraword parenthese. update current position */
-    if (c == closing && i < pst->strlen &&
-        iswordch(pst->str[++i])) {
-      pst->pos = i;
+    if (c == closing && (i + 1) < pst->strlen &&
+        iswordch(pst->str[i + 1])) {
+      pst->pos = i + 1;
       return 1;
     }
 

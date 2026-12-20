@@ -1,0 +1,2 @@
+PKG_CPPFLAGS = -I.
+PKG_CFLAGS = -Wall -Wextra -Wno-unused-variable -Wno-unused-parameter

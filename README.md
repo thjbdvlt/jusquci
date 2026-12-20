@@ -1,9 +1,9 @@
-__jusquci__ -- tokenizer for french (C/Rust/Python/PostgreSQL/Bash).
+__jusquci__ -- tokenizer for french (C/Rust/Python/PostgreSQL/R/Bash).
 
 | text                    | tokens                      |
 | ----------------------- | --------------------------- |
 | jusqu'ici=>             | `jusqu'` `ici` `=>`         |
-| celle-ci-->ici          | `celle` `-ci` `-->` `ici`   |
+| celle-ci-->ici          | `celle-ci` `-->` `ici`     |
 | lecteur-rice-x-s        | `lecteur-rice-x-s`          |
 | peut-être--là           | `peut-être` `--` `là`       |
 | correcteur·rices        | `correcteur·rices`          |
@@ -80,6 +80,28 @@ a normalizer can also be used as a spacy component. it replace the `norm_` attri
 - `ordinal`: `2ème`
 - `emoticon`: `:)`
 - `emoji`: `:)`
+
+## in R
+
+```r
+# install
+make r
+
+library(jusquci)
+
+r <- tokenize("jusqu'ici=>")
+r$tokens       # c("jusqu'", "ici", "=>")
+r$types        # c(2, 2, 5)  (WORD, WORD, PUNCT)
+r$sent_starts  # c(-1, -1, 1)
+
+ttypify("-je")     # 2 (WORD)
+ttypify("12ème")   # 13 (ORDINAL)
+ttypify(":-)")     # 9 (EMOTICON)
+
+token_types()      # named vector of all type IDs
+```
+
+the returned list contains: `tokens`, `types`, `spaces`, `sent_starts`, `offsets`, `lengths`, `line_numbers`.
 
 ## rust
 

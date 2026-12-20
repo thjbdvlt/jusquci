@@ -1,0 +1,13 @@
+Package: jusquci
+Version: 0.2.0
+Title: French Tokenizer
+Description: Tokenizer for French text, with support for inclusive
+    language, emoticons, URLs, citekeys, and more. Bindings for the
+    'jusquci' C library.
+Author: thjbdvlt
+Maintainer: thjbdvlt <thjbdvlt@users.noreply.github.com>
+License: GPL-3
+Encoding: UTF-8
+NeedsCompilation: yes
+Suggests: testthat (>= 3.0.0)
+Roxygen: list(markdown = TRUE)

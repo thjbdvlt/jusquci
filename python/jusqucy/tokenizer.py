@@ -22,8 +22,8 @@ class JusqucyTokenizer:
     def __init__(
         self,
         vocab: Vocab,
-        ext_token_ttype: Union[str, None] = "isword",
-        ext_token_isword: Union[str, None] = "ttype",
+        ext_token_ttype: Union[str, None] = "ttype",
+        ext_token_isword: Union[str, None] = "isword",
         ext_token_byte_index: Union[str, None] = "byte_index",
         ext_token_line_number: Union[str, None] = "line_number",
     ):

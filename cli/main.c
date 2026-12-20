@@ -10,7 +10,7 @@ struct arguments
 {
   int newline;
 };
-const char* argp_program_version = "v0.1.0";
+const char* argp_program_version = "0.2.0";
 static char args_doc[] = "<command> [...]";
 static char doc[] = "Tokenizer for french.";
 
@@ -91,7 +91,7 @@ main(int argc, char** argv)
 
   // allocate memory to read from stdin
   size_t size = BASE_SIZE;
-  wchar_t* str = malloc(size * sizeof(wchar_t*));
+  wchar_t* str = malloc(size * sizeof(wchar_t));
   if (!str)
     return 1;
 
@@ -100,7 +100,7 @@ main(int argc, char** argv)
     // reallocate memory if needed
     while (index >= size) {
       size *= 2;
-      wchar_t* temp = realloc(str, size * sizeof(wchar_t*));
+      wchar_t* temp = realloc(str, size * sizeof(wchar_t));
       if (!temp) {
         fputs("(memory error.)", stderr);
         free(str);

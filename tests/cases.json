@@ -1,0 +1,70 @@
+[
+  {"input": "jusqu'ici", "tokens": ["jusqu'", "ici"], "types": [2, 2]},
+  {"input": "jusqu'ici=>", "tokens": ["jusqu'", "ici", "=>"], "types": [2, 2, 5]},
+  {"input": "entends-les", "tokens": ["entends", "-les"], "types": [2, 2]},
+  {"input": "penser-tu", "tokens": ["penser", "-tu"], "types": [2, 2]},
+
+  {"input": "lecteur-rice-x-s", "tokens": ["lecteur-rice-x-s"], "types": [2]},
+  {"input": "humaine.e.s", "tokens": ["humaine.e.s"], "types": [2]},
+  {"input": "correcteur·rices", "tokens": ["correcteur·rices"], "types": [2]},
+  {"input": "autre(s)", "tokens": ["autre(s)"], "types": [2]},
+  {"input": "[re]lecteur.rice.s", "tokens": ["[re]lecteur.rice.s"], "types": [2]},
+  {"input": "enseignant.e", "tokens": ["enseignant.e"], "types": [2]},
+
+  {"input": "peut-être", "tokens": ["peut-être"], "types": [2]},
+  {"input": "vaison-la-romaine", "tokens": ["vaison-la-romaine"], "types": [2]},
+  {"input": "peut-être--là", "tokens": ["peut-être", "--", "là"], "types": [2, 5, 2]},
+  {"input": "celle-ci", "tokens": ["celle", "-ci"], "types": [2, 2]},
+  {"input": "celle-ci-->ici", "tokens": ["celle-ci", "-->", "ici"], "types": [2, 5, 2]},
+
+  {"input": "mais.maintenant", "tokens": ["mais", ".", "maintenant"], "types": [2, 4, 2]},
+  {"input": "oui..?", "tokens": ["oui", "..?"], "types": [2, 4]},
+  {"input": "(autres)", "tokens": ["(", "autres", ")"], "types": [5, 2, 5]},
+  {"input": "(autre(s))", "tokens": ["(", "autre(s)", ")"], "types": [5, 2, 5]},
+  {"input": "dedans/dehors", "tokens": ["dedans", "/", "dehors"], "types": [2, 5, 2]},
+
+  {"input": "www.on-tenk.com", "tokens": ["www.on-tenk.com"], "types": [7]},
+  {"input": "https://example.com", "tokens": ["https://example.com"], "types": [7]},
+  {"input": "http://mubi.com", "tokens": ["http://mubi.com"], "types": [7]},
+
+  {"input": "@becker_1982", "tokens": ["@becker_1982"], "types": [8]},
+  {"input": "[@becker_1982,p.12]", "tokens": ["[", "@becker_1982", ",", "p.", "12", "]"], "types": [5, 8, 5, 11, 6, 5]},
+
+  {"input": "12", "tokens": ["12"], "types": [6]},
+  {"input": "12ème", "tokens": ["12ème"], "types": [13]},
+  {"input": "1ère", "tokens": ["1ère"], "types": [13]},
+  {"input": "1er", "tokens": ["1er"], "types": [13]},
+  {"input": "10k", "tokens": ["10", "k"], "types": [6, 2]},
+  {"input": "3.14", "tokens": ["3.14"], "types": [6]},
+
+  {"input": "p.", "tokens": ["p."], "types": [11]},
+  {"input": "éd.", "tokens": ["éd."], "types": [11]},
+  {"input": "n° 47", "tokens": ["n°", "47"], "types": [11, 6]},
+
+  {"input": "=)", "tokens": ["=)"], "types": [9]},
+  {"input": ":-)", "tokens": [":-)"], "types": [9]},
+  {"input": ";-)", "tokens": [";-)"], "types": [9]},
+  {"input": ":happy:", "tokens": [":happy:"], "types": [10]},
+  {"input": "^^", "tokens": ["^^"], "types": [9]},
+  {"input": "ô.ô", "tokens": ["ô.ô"], "types": [9]},
+  {"input": "xd", "tokens": ["xd"], "types": [9]},
+  {"input": "x.x", "tokens": ["x.x"], "types": [9]},
+  {"input": ":happy: :) pour:", "tokens": [":happy:", ":)", "pour", ":"], "types": [10, 9, 2, 4]},
+
+  {"input": "les\nautres", "tokens": ["les", "\n", "autres"], "types": [2, 14, 2]},
+  {"input": "a\nb\nc", "tokens": ["a", "\n", "b", "\n", "c"], "types": [2, 14, 2, 14, 2]},
+
+  {"input": "et&amp;quoi", "tokens": ["et", "&amp;", "quoi"], "types": [2, 5, 2]},
+
+  {"input": "-->", "tokens": ["-->"], "types": [5]},
+  {"input": "===>", "tokens": ["===>"], "types": [5]},
+
+  {"input": "a", "tokens": ["a"], "types": [2]},
+  {"input": ".", "tokens": ["."], "types": [4]},
+  {"input": "\n", "tokens": ["\n"], "types": [14]},
+
+  {"input": "et&", "tokens": ["et", "&"], "types": [2, 2]},
+  {"input": "mot-", "tokens": ["mot", "-"], "types": [2, 5]},
+  {"input": "mot·", "tokens": ["mot", "·"], "types": [2, 5]},
+  {"input": "www.", "tokens": ["www."], "types": [7]}
+]

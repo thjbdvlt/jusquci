@@ -102,4 +102,44 @@ mod tests {
         let subj = &tokens[1];
         assert_eq!(verb.kind, subj.kind);
     }
+
+    #[derive(serde::Deserialize)]
+    struct TestCase {
+        input: String,
+        tokens: Vec<String>,
+        #[serde(default)]
+        types: Vec<i32>,
+    }
+
+    #[test]
+    fn test_cases_json() {
+        setlocale().unwrap();
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../tests/cases.json");
+        let data = std::fs::read_to_string(path).expect("read cases.json");
+        let cases: Vec<TestCase> = serde_json::from_str(&data).expect("parse cases.json");
+
+        let mut failures = 0;
+        for case in &cases {
+            let tokens = tokenize(&case.input);
+            let actual: Vec<&str> = tokens.iter().map(|t| t.text).collect();
+            let actual_types: Vec<i32> = tokens.iter().map(|t| t.kind).collect();
+
+            if actual != case.tokens {
+                failures += 1;
+                eprintln!(
+                    "FAIL: input={:?}: expected {:?}, got {:?}",
+                    case.input, case.tokens, actual
+                );
+                continue;
+            }
+            if !case.types.is_empty() && actual_types != case.types {
+                failures += 1;
+                eprintln!(
+                    "FAIL: input={:?}: expected types {:?}, got {:?}",
+                    case.input, case.types, actual_types
+                );
+            }
+        }
+        assert_eq!(failures, 0, "{} case(s) failed", failures);
+    }
 }
